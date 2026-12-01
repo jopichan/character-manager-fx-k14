@@ -1,11 +1,11 @@
 ## Ringkasan
-[apa yang berubah dan mengapa]
+[Mengimplementasikan layer Model sesuai CONTRACT.md dengan membuat dan menyesuaikan class Character, CharacterManager, dan CharacterType. Menambahkan validasi pada constructor Character untuk memastikan nama tidak kosong, type tidak null, dan level berada pada rentang 1-99. Mengimplementasikan method getHitPoints(), getAttackPower(), addCharacter(), getAllCharacters(), getTotalCharacters(), isNameTaken(), dan getAverageLevel(). Selain itu menambahkan ModelCheck.java untuk melakukan pengujian terhadap fungsionalitas model.]
 
 ## Peran
-[Model / View / Controller]
+[Model]
 
 ## Cara menguji
-[langkah singkat, mis. mvn javafx:run lalu klik Simpan dengan data valid]
+[Mengimplementasikan layer Model sesuai CONTRACT.md dengan membuat dan menyesuaikan class Character, CharacterManager, dan CharacterType. Menambahkan validasi pada constructor Character untuk memastikan nama tidak kosong, type tidak null, dan level berada pada rentang 1-99. Mengimplementasikan method getHitPoints(), getAttackPower(), addCharacter(), getAllCharacters(), getTotalCharacters(), isNameTaken(), dan getAverageLevel(). Selain itu menambahkan ModelCheck.java untuk melakukan pengujian terhadap fungsionalitas model.]
 
 ## Checklist
 - [ ] Hanya mengubah folder/berkas peranku
