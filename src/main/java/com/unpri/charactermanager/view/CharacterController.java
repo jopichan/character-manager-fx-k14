@@ -109,11 +109,48 @@ public class CharacterController {
 
     @FXML
     private void handleReset() {
-        // Diisi pada commit berikutnya: kosongkan input dan pesan.
+        // Sesuai CONTRACT: kosongkan input DAN pesan.
+        resetForm();
+        messageLabel.setText("");
     }
 
+    /** Membangun ulang kartu dan semua label ringkasan dari data Model. */
     private void refreshList() {
-        // Diisi pada commit berikutnya: bangun ulang kartu, countLabel, avgLevelLabel.
+        cardsBox.getChildren().clear();
+        if (manager == null) {
+            return;
+        }
+
+        for (Character c : manager.getAllCharacters()) {
+            cardsBox.getChildren().add(buildCard(c));
+        }
+
+        int total = manager.getTotalCharacters();
+        String average = String.format("%.1f", manager.getAverageLevel());
+
+        countLabel.setText("Jumlah karakter: " + total);
+        avgLevelLabel.setText("Rata-rata level: " + average);
+        statusLabel.setText(total + " karakter terdaftar | rata-rata level " + average);
+    }
+
+    private VBox buildCard(Character c) {
+        Label name = new Label(c.getName());
+        name.getStyleClass().add("card-name");
+        name.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
+
+        Label type = new Label(String.valueOf(c.getType()));
+        type.getStyleClass().add("card-type");
+
+        Label stats = new Label("Level " + c.getLevel()
+                + "  |  HP " + c.getHitPoints()
+                + "  |  ATK " + c.getAttackPower());
+        stats.getStyleClass().add("card-stats");
+
+        VBox card = new VBox(4, name, type, stats);
+        card.getStyleClass().addAll("card", "type-" + String.valueOf(c.getType()).toLowerCase());
+        card.setStyle("-fx-padding: 12; -fx-background-radius: 10; "
+                + "-fx-border-radius: 10; -fx-border-color: #bdbdbd; -fx-background-color: #fafafa;");
+        return card;
     }
 
     private void resetForm() {
