@@ -1,5 +1,6 @@
 package com.unpri.charactermanager.view;
 
+import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
 import javafx.fxml.FXML;
@@ -14,13 +15,15 @@ import javafx.scene.layout.VBox;
  * Controller untuk CharacterView.fxml.
  *
  * <p>Prinsip: Controller hanya mengatur ALUR (baca input, panggil Model,
- * perbarui tampilan). Aturan bisnis tetap di Model.</p>
+ * perbarui tampilan). Aturan bisnis (nama tidak kosong, level 1-99)
+ * tetap di Model; Controller hanya menampilkan pesannya.</p>
  *
  * <p>Nama fx:id dan method mengikuti CONTRACT.md.</p>
  */
 public class CharacterController {
 
     // Batas ini hanya untuk panah naik/turun Spinner (kenyamanan tampilan).
+    // Penentu akhir rentang level tetap konstruktor Character di Model.
     private static final int SPINNER_MIN = 1;
     private static final int SPINNER_MAX = 99;
 
@@ -46,6 +49,13 @@ public class CharacterController {
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(SPINNER_MIN, SPINNER_MAX, SPINNER_MIN));
         levelSpinner.setEditable(true);
 
+        // Teks yang diketik di spinner di-commit saat fokus berpindah.
+        levelSpinner.getEditor().focusedProperty().addListener((obs, was, isNow) -> {
+            if (!isNow) {
+                commitLevelText();
+            }
+        });
+
         showInfo("Siap. Isi form lalu tekan Simpan.");
     }
 
@@ -57,7 +67,44 @@ public class CharacterController {
 
     @FXML
     private void handleSave() {
-        // Diisi pada commit berikutnya: baca input -> Model -> refreshList().
+        if (manager == null) {
+            showError("Model belum terpasang.");
+            return;
+        }
+
+        Integer level = commitLevelText();
+        if (level == null) {
+            showError("Level harus berupa bilangan bulat.");
+            levelSpinner.requestFocus();
+            return;
+        }
+
+        String name = nameField.getText() == null ? "" : nameField.getText().trim();
+
+        // 1. Tolak nama dobel.
+        if (manager.isNameTaken(name)) {
+            showError("Nama \"" + name + "\" sudah dipakai.");
+            nameField.requestFocus();
+            return;
+        }
+
+        try {
+            // 2. Buat karakter. Aturan validasi ada di konstruktor Model.
+            Character character = new Character(name, typeCombo.getValue(), level);
+
+            // 3. Simpan.
+            if (!manager.addCharacter(character)) {
+                showError("Karakter \"" + name + "\" tidak dapat ditambahkan (duplikat).");
+                return;
+            }
+
+            refreshList();
+            resetForm();
+            showInfo("Karakter \"" + name + "\" berhasil ditambahkan.");
+        } catch (IllegalArgumentException ex) {
+            showError(ex.getMessage());
+            nameField.requestFocus();
+        }
     }
 
     @FXML
@@ -69,8 +116,36 @@ public class CharacterController {
         // Diisi pada commit berikutnya: bangun ulang kartu, countLabel, avgLevelLabel.
     }
 
+    private void resetForm() {
+        nameField.clear();
+        typeCombo.getSelectionModel().selectFirst();
+        levelSpinner.getValueFactory().setValue(SPINNER_MIN);
+        nameField.requestFocus();
+    }
+
+    /**
+     * Membaca teks spinner dan menyimpannya ke value factory.
+     * Rentang level sengaja TIDAK diperiksa di sini: itu aturan bisnis milik Model.
+     *
+     * @return angka level yang diketik, atau null bila teks bukan bilangan bulat
+     */
+    private Integer commitLevelText() {
+        try {
+            int value = Integer.parseInt(levelSpinner.getEditor().getText().trim());
+            levelSpinner.getValueFactory().setValue(value);
+            return value;
+        } catch (NumberFormatException ex) {
+            return null;
+        }
+    }
+
     private void showInfo(String message) {
         messageLabel.setText(message);
         messageLabel.setStyle("-fx-text-fill: #2e7d32;");
+    }
+
+    private void showError(String message) {
+        messageLabel.setText(message);
+        messageLabel.setStyle("-fx-text-fill: #c62828;");
     }
 }
