@@ -10,16 +10,19 @@ public class CharacterManager {
         characters = new ArrayList<>();
     }
 
-    public boolean addCharacter(Character character) {
+   public boolean addCharacter(Character character) {
 
-        if (isNameTaken(character.getName())) {
-            return false;
-        }
-
-        characters.add(character);
-        return true;
+    if (character == null) {
+        throw new IllegalArgumentException("Character tidak boleh null");
     }
 
+    if (isNameTaken(character.getName())) {
+        return false;
+    }
+
+    characters.add(character);
+    return true;
+}
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
