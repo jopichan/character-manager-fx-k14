@@ -1,9 +1,5 @@
 package com.unpri.charactermanager.model;
 
-import com.unpri.charactermanager.model.Character;
-import com.unpri.charactermanager.model.CharacterManager;
-import com.unpri.charactermanager.model.CharacterType;
-
 public class ModelCheck {
 
     public static void main(String[] args) {
@@ -12,10 +8,10 @@ public class ModelCheck {
 
         Character c1 =
                 new Character(
-                        "Arthur",
-                        CharacterType.WARRIOR,
-                        10
-                );
+    "Arthur",
+    CharacterType.WARRIOR,
+    10
+);
 
         manager.addCharacter(c1);
 
