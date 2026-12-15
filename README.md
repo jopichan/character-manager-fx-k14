@@ -14,11 +14,9 @@ Mata Kuliah Java Visual (SIH-6406) · UNPRI Prodi Sistem Informasi.
 Peran dibagi lewat undian di kelas TP15.
 
 ## Teknologi
-
 Java 17 · JavaFX 21 · Maven · Scene Builder · VS Code
 
 ## Cara Menjalankan
-
 ```
 git clone https://github.com/jopichan/character-manager-fx-k14.git
 cd character-manager-fx-k14
