@@ -77,7 +77,7 @@
 
                    <ComboBox fx:id="typeCombo"
           prefWidth="150.0"
-          promptText="Pilih Role" />
+          promptText="Pilih Role" />gigimvn
                 </VBox>
 
                 <VBox spacing="7.0">

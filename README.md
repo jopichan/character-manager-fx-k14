@@ -43,10 +43,10 @@ View (klik Simpan) -> Controller.handleSave() -> Model.addCharacter()
 
 ## Screenshot
 
-![Aplikasi kosong](docs/01-kosong.png)
-![Aplikasi berisi data](docs/02-data.png)
-![Pesan error validasi](docs/03-error.png)
-![Scene Builder](docs/04-scene-builder.png)
+![Aplikasi kosong](docs/Aplikasikosong.png)
+![Aplikasi berisi data](docs/Aplikasiberisidata.png)
+![Pesan error validasi](docs/Pesanerrorvalidasi.png)
+![Scene Builder](docs/SceneBuilder.png)
 
 ## Bukti Model Bersih
 
@@ -58,34 +58,34 @@ Hasil: (kosong)
 
 | No | Input | Hasil diharapkan | Hasil nyata | Lapisan yang menangkap |
 |----|-------|------------------|-------------|------------------------|
-| 1 | Nama kosong | Pesan "Nama wajib diisi" | [isi] | Model / Controller |
-| 2 | Level 0 | Pesan level tidak valid | [isi] | [isi] |
-| 3 | Level 100 | Pesan level tidak valid | [isi] | [isi] |
-| 4 | Level berupa huruf ("abc") | Pesan level harus bilangan bulat | [isi] | [isi] |
-| 5 | Level dikosongkan | Pesan level harus bilangan bulat | [isi] | [isi] |
-| 6 | Nama hanya spasi | Pesan "Nama wajib diisi" | [isi] | [isi] |
-| 7 | Nama sudah dipakai | Pesan nama sudah dipakai | [isi] | [isi] |
-| 8 | Data valid | Kartu muncul, jumlah dan rata-rata level diperbarui | [isi] | [isi] |
-| 9 | Tombol Reset | Input dan pesan dikosongkan | [isi] | [isi] |
-| 10 | [kasus sendiri] | [isi] | [isi] | [isi] |
+| 1 | Nama kosong | Pesan "Nama wajib diisi" | Pesan "Nama wajib diisi" muncul| Controller |
+| 2 | Level 0 | Pesan level tidak valid | Pesan "Level harus antara 1-99" muncul | Model |
+| 3 | Level 100 | Pesan level tidak valid |Pesan "Level harus antara 1-99" muncul | Model |
+| 4 | Level berupa huruf ("abc") | Pesan level harus bilangan bulat | Pesan "Level harus berupa angka" muncul | Controller|
+| 5 | Level dikosongkan | Pesan level harus bilangan bulat | Pesan "Level harus berupa angka" muncul | Conroller |
+| 6 | Nama hanya spasi | Pesan "Nama wajib diisi" | Pesan "Nama wajib diisi" muncul | Cotroller |
+| 7 | Nama sudah dipakai | Pesan nama sudah dipakai | Pesan "Nama sudah dipakai" muncul | Model + Controller|
+| 8 | Data valid | Kartu muncul, jumlah dan rata-rata level diperbarui | Berhasil, kartu ditambahkan dan statistik berubah| Model + Controller + View |
+| 9 | Tombol Reset | Input dan pesan dikosongkan | Form berhasil direset | Controller |
+| 10 | Tekan Enter pada field nama | Sama seperti klik Simpan | Data tersimpan tanpa klik tombol | View + Controller |
 
 ## Kolaborasi Git
 
 - Merge strategy: [Squash and merge / Merge commit]
 - Aturan: tidak ada commit langsung ke `main` (kecuali commit kontrak awal)
 - Pull Request yang sudah merged:
-  - [PR #1 judul](url)
-  - [PR #2 judul](url)
-  - [PR #3 judul](url)
+  - [PR #1 feat(model): implementasi Model v0.7] 
+  - [PR #2 feat(view): create Character Manager JavaFX interface] 
+  - [PR #3 feat(controller): add Controller skeleton]
 
 ## Pembagian Kerja
 
-- Model Manager (Luna Tri Sandi): [uraian singkat]
-- View Manager (Nazwa Haqqi Nasution): [uraian singkat]
-- Controller Manager (Jopi Chan): [uraian singkat]
+- Model Manager (Luna Tri Sandi): [uModel Manager (Luna Tri Sandi): Menyalin dan mengelola package model (Character, CharacterType, CharacterManager), memastikan aturan bisnis tetap sama seperti versi Swing v0.6, serta mengimplementasikan perhitungan rata-rata level.]
+- View Manager (Nazwa Haqqi Nasution): [View Manager (Nazwa Haqqi Nasution): Mendesain antarmuka JavaFX menggunakan Scene Builder, membuat CharacterView.fxml, mengatur layout, fx:id, dan onAction sesuai CONTRACT.md.]
+- Controller Manager (Jopi Chan): [Controller Manager (Jopi Chan): Mengimplementasikan CharacterController, menangani validasi input, penyimpanan karakter, pembaruan daftar karakter, statistik, tombol Reset, serta integrasi Model dan View melalui CharacterManagerApp.]
 
 ## Analisis Individu (Google Docs, Bagian E di AP22)
 
-- Luna Tri Sandi: [link]
-- Nazwa Haqqi Nasution: [link]
-- Jopi Chan: [link]
+- Luna Tri Sandi: [https://1drv.ms/w/c/a197bb3390d52b1d/IQACrk2Tjye6TpWO8yhZ7N6kAWBoZs49crNfRm_PXgVFqSA?e=VffQR2]
+- Nazwa Haqqi Nasution: [https://1drv.ms/w/c/4c356e610a8583e8/IQDoijYArKeFSY6abcqCSie2AWM9zHngZAm37pltBn9DDgY?e=ZitVCc]
+- Jopi Chan: [https://1drv.ms/w/c/a197bb3390d52b1d/IQACrk2Tjye6TpWO8yhZ7N6kAWBoZs49crNfRm_PXgVFqSA?e=dyvZVS]
