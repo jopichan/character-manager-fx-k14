@@ -74,10 +74,9 @@
                     <Label text="Role"
                            style="-fx-text-fill: #E0E2E8;
                                   -fx-font-weight: bold;"/>
-
-                   <ComboBox fx:id="typeCombo"
+       <ComboBox fx:id="typeCombo"
           prefWidth="150.0"
-          promptText="Pilih Role" />gigimvn
+          promptText="Pilih Role" />
                 </VBox>
 
                 <VBox spacing="7.0">
